@@ -1,0 +1,226 @@
+@media (min-width: 769px) {
+  #nav {
+    position: relative;
+  }
+
+  #menus {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Footer stays transparent so it shares the same fixed global background (#web_bg) */
+#footer {
+  background-color: transparent;
+  background-image: none;
+}
+
+#footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: 0;
+}
+
+#footer > * {
+  z-index: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-card .cal-main {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-card .cal-info {
+  flex: 0 0 100px;
+}
+
+.calendar-card .cal-week {
+  color: var(--second-text-color, #888);
+  font-size: 12px;
+}
+
+.calendar-card .cal-day {
+  color: var(--theme-color, #49b1f5);
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.calendar-card .cal-month,
+.calendar-card .cal-lunar {
+  color: var(--second-text-color, #888);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.calendar-card .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  flex: 0 0 152px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.calendar-card .cal-grid .cal-head {
+  color: var(--second-text-color, #888);
+  line-height: 20px;
+}
+
+.calendar-card .cal-grid span:not(.cal-head) {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+  line-height: 20px;
+  border-radius: 50%;
+}
+
+.calendar-card .cal-grid .today {
+  color: #fff;
+  background: var(--theme-color, #49b1f5);
+  box-shadow: 0 2px 6px rgba(73, 177, 245, 0.35);
+}
+
+.calendar-card .cal-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-color, rgba(0, 0, 0, 0.1));
+  color: var(--second-text-color, #888);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 769px) {
+  #nav {
+    height: 68px;
+    font-size: 1.5em;
+  }
+
+  #blog-info .site-name {
+    font-size: 1.15em;
+    letter-spacing: 1px;
+  }
+
+  #menus .site-page {
+    font-size: 0.88em;
+    letter-spacing: 0.5px;
+  }
+}
+
+#recent-posts .recent-post-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+#recent-posts .recent-post-item {
+  margin-bottom: 0;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章"]) {
+  flex: 0 0 100%;
+  order: -1;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]),
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]),
+#recent-posts .recent-post-item:has(a.article-title[title="文章3"]) {
+  flex: 0 0 calc(33.333% - 11px);
+  height: 280px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]) > .recent-post-info,
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]) > .recent-post-info,
+#recent-posts .recent-post-item:has(a.article-title[title="文章3"]) > .recent-post-info,
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]) > .recent-post-info.no-cover,
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]) > .recent-post-info.no-cover,
+#recent-posts .recent-post-item:has(a.article-title[title="文章3"]) > .recent-post-info.no-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding: 26px 20px;
+  text-align: center;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]) > .recent-post-info,
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]) > .recent-post-info {
+  justify-content: flex-start;
+  padding-bottom: 0;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]) .content,
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]) .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 8px;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]) .content img.article1-cover,
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]) .content img.article1-cover {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章"]) .post_cover {
+  flex: 0 0 45%;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章"]) .post_cover img {
+  object-fit: cover;
+}
+
+#recent-posts .recent-post-item:has(a.article-title[title="文章1"]) > .recent-post-info > .article-title,
+#recent-posts .recent-post-item:has(a.article-title[title="文章2"]) > .recent-post-info > .article-title,
+#recent-posts .recent-post-item:has(a.article-title[title="文章3"]) > .recent-post-info > .article-title {
+  font-size: 1.3em;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  #nav {
+    font-size: 1.18em;
+  }
+
+  #blog-info .site-name {
+    font-size: 1.1em;
+  }
+
+  #menus .site-page {
+    font-size: 0.85em;
+  }
+
+  #recent-posts .recent-post-item:has(a.article-title[title="文章1"]),
+  #recent-posts .recent-post-item:has(a.article-title[title="文章2"]),
+  #recent-posts .recent-post-item:has(a.article-title[title="文章3"]) {
+    flex: 0 0 100%;
+    height: 220px;
+  }
+
+  .calendar-card .cal-main {
+    flex-direction: column;
+  }
+}
