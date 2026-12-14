@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>个人目标</title>
+    <url>/2026/12/13/2026-12-13%20%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/</url>
+    <content><![CDATA[计划
+英语流利说通过level 3
+创建个人博客或者作品集
+开始2027年计划的准备工作
+
+2027具体计划
+第一季度-编程基础
+
+Python -&gt; Git -&gt; API -&gt; Linux基础
+
+目标: 从零基础成长为独立编写程序的人
+
+第二季度-大模型应用
+
+LLM -&gt; Ollama -&gt; Prompt -&gt; Embedding -&gt; RAG -&gt; Agent
+
+目标: 能够运行本地大模型，开发AI助手
+
+第三季度-工程化与智能硬件
+
+FastAPI -&gt; SQL -&gt; Docker -&gt; Linux -&gt; OpenCV -&gt; Edge AI
+
+目标: 将AI应用部署起来，与真实硬件结合
+
+第四季度-综合项目
+
+LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
+
+目标: 完成可展示，可执行的AI应用和智能硬件作品
+
+
+]]></content>
+      <categories>
+        <category>2026年</category>
+      </categories>
+      <tags>
+        <tag>记录</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>未来要培养什么样的能力</title>
     <url>/2026/12/13/%E6%96%87%E7%AB%A01/</url>
     <content><![CDATA[未来要培养什么样的能力
@@ -42,48 +84,6 @@ LLM + Agent + 图像生成 + 视频生成
 
 
 ]]></content>
-  </entry>
-  <entry>
-    <title>个人目标</title>
-    <url>/2026/12/13/2026-12-13%20%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/</url>
-    <content><![CDATA[计划
-英语流利说通过level 3
-创建个人博客或者作品集
-开始2027年计划的准备工作
-
-2027具体计划
-第一季度-编程基础
-
-Python -&gt; Git -&gt; API -&gt; Linux基础
-
-目标: 从零基础成长为独立编写程序的人
-
-第二季度-大模型应用
-
-LLM -&gt; Ollama -&gt; Prompt -&gt; Embedding -&gt; RAG -&gt; Agent
-
-目标: 能够运行本地大模型，开发AI助手
-
-第三季度-工程化与智能硬件
-
-FastAPI -&gt; SQL -&gt; Docker -&gt; Linux -&gt; OpenCV -&gt; Edge AI
-
-目标: 将AI应用部署起来，与真实硬件结合
-
-第四季度-综合项目
-
-LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
-
-目标: 完成可展示，可执行的AI应用和智能硬件作品
-
-
-]]></content>
-      <categories>
-        <category>2026年</category>
-      </categories>
-      <tags>
-        <tag>记录</tag>
-      </tags>
   </entry>
   <entry>
     <title>文章2</title>
