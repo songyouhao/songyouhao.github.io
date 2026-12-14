@@ -1,15 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>文章2</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A02/</url>
-    <content><![CDATA[test
-]]></content>
-  </entry>
-  <entry>
-    <title>文章3</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A03/</url>
-    <content><![CDATA[test
+    <title>未来要培养什么样的能力</title>
+    <url>/2026/12/13/%E6%96%87%E7%AB%A01/</url>
+    <content><![CDATA[未来要培养什么样的能力
+目标暂时定义为：
+
+
+AI + Hardware Engineer
+AI 大模型应用与智能硬件开发工程师
+
+
+
+软件能力
+Python、API、数据库、软件工程
+
+
+
+AI 能力
+LLM、RAG、Agent、模型微调
+
+
+
+硬件能力
+PCB、嵌入式、芯片、传感器
+
+
+
+创作能力
+AI 图片、短视频、内容制作
+
+
+最终目标：能够独立完成 AI 应用开发，并将 AI 能力整合到真实硬件产品中。
+
+
+例如，未来可以开发：
+
+能够读取 Datasheet、分析电路的 AI 硬件助手。
+能够识别 PCB 缺陷的 AI 检测设备。
+能够通过自然语言控制的智能硬件。
+集成语音识别和大模型的桌面 AI 设备。
+能够读取传感器数据并进行智能分析的边缘 AI 产品。这些项目能够同时体现你的硬件经验和 AI 开发能力。
+
+三个作品
+项目一：AI 硬件知识助手
+Python + LLM + RAG + Agent
+能够读取芯片 Datasheet、回答电路设计问题、查找器件参数，并给出资料来源。
+
+项目二：边缘 AI 智能设备
+PCB + 嵌入式系统 + AI 模型
+例如摄像头识别物体，或者识别 PCB 表面缺陷。
+
+项目三：AI 短视频制作系统
+LLM + Agent + 图像生成 + 视频生成
+从故事创作、分镜、图片到视频，逐步建立自己的 AI 内容生产流程。
+
+
 ]]></content>
   </entry>
   <entry>
@@ -53,6 +99,18 @@ LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
       <tags>
         <tag>记录</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>文章2</title>
+    <url>/2026/12/13/%E6%96%87%E7%AB%A02/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>文章3</title>
+    <url>/2026/12/13/%E6%96%87%E7%AB%A03/</url>
+    <content><![CDATA[test
+]]></content>
   </entry>
   <entry>
     <title>未来要培养什么样的能力</title>
