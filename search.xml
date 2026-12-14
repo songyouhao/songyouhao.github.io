@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>文章2</title>
+    <url>/2026/12/13/%E6%96%87%E7%AB%A02/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>文章3</title>
+    <url>/2026/12/13/%E6%96%87%E7%AB%A03/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
     <title>个人目标</title>
-    <url>/2026/12/13/2026-12-13%20%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/</url>
+    <url>/2026/12/13/%E4%B8%AA%E4%BA%BA%E7%9B%AE%E6%A0%87/</url>
     <content><![CDATA[计划
 英语流利说通过level 3
 创建个人博客或者作品集
@@ -44,7 +56,7 @@ LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
   </entry>
   <entry>
     <title>未来要培养什么样的能力</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A01/</url>
+    <url>/2026/12/13/%E6%9C%AA%E6%9D%A5%E5%9F%B9%E5%85%BB%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E8%83%BD%E5%8A%9B/</url>
     <content><![CDATA[未来要培养什么样的能力
 目标暂时定义为：
 
@@ -83,18 +95,6 @@ LLM + Agent + 图像生成 + 视频生成
 从故事创作、分镜、图片到视频，逐步建立自己的 AI 内容生产流程。
 
 
-]]></content>
-  </entry>
-  <entry>
-    <title>文章2</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A02/</url>
-    <content><![CDATA[test
-]]></content>
-  </entry>
-  <entry>
-    <title>文章3</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A03/</url>
-    <content><![CDATA[test
 ]]></content>
   </entry>
 </search>

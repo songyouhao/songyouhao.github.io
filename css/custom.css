@@ -150,6 +150,15 @@ html {
   display: none;
 }
 
+/* 置顶卡片右侧文字区：在白色区域内上下居中 */
+#recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) > .recent-post-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  padding: 24px 40px;
+}
+
 /* 非置顶卡片的文字区 */
 #recent-posts .recent-post-item:not(:has(a.article-title[title="个人目标"])):not(:has(.content img.article1-cover)) > .recent-post-info,
 #recent-posts .recent-post-item:not(:has(a.article-title[title="个人目标"])):not(:has(.content img.article1-cover)) > .recent-post-info.no-cover {
