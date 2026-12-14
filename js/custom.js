@@ -13,7 +13,7 @@
     var links = [
       { text: '文章', href: '/archives/', count: true, key: 0 },
       { text: '分类', href: '/categories/', count: true, key: 2 },
-      { text: '关于', href: '/about/', count: false }
+      { text: '留言', href: '/message/', count: false }
     ];
     document.querySelectorAll('.site-data').forEach(function (data) {
       var old = data.querySelectorAll('a');
@@ -73,10 +73,99 @@
       '<div class="cal-foot"><span>' + foot + '</span></div>';
   }
 
+  function renderGuestbook() {
+    var box = document.getElementById('guestbook');
+    if (!box) return;
+    var KEY = 'soritor_guestbook';
+    var store = { list: [] };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.list)) store = parsed;
+      }
+    } catch (e) {}
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+    }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function fmt(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+        ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function draw() {
+      var items = store.list.slice().sort(function (a, b) { return b.ts - a.ts; });
+      var count = document.getElementById('gb-count');
+      if (count) count.textContent = items.length;
+      var listBox = document.getElementById('gb-list');
+      if (!listBox) return;
+      if (!items.length) {
+        listBox.innerHTML = '<div class="gb-empty">还没有留言，来说第一句吧 ~</div>';
+        return;
+      }
+      listBox.innerHTML = items.map(function (item, i) {
+        var initial = (item.name || '匿').trim().charAt(0).toUpperCase();
+        return '<div class="gb-item">' +
+          '<div class="gb-avatar">' + esc(initial) + '</div>' +
+          '<div class="gb-body">' +
+            '<div class="gb-meta"><span class="gb-name">' + esc(item.name) + '</span>' +
+            '<time class="gb-time">' + fmt(item.ts) + '</time></div>' +
+            '<div class="gb-text">' + esc(item.text).replace(/\n/g, '<br>') + '</div>' +
+          '</div>' +
+          '<button type="button" class="gb-del" data-ts="' + item.ts + '" title="删除">×</button>' +
+        '</div>';
+      }).join('');
+      listBox.querySelectorAll('.gb-del').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ts = Number(btn.getAttribute('data-ts'));
+          store.list = store.list.filter(function (x) { return x.ts !== ts; });
+          save();
+          draw();
+        });
+      });
+    }
+
+    box.innerHTML =
+      '<div class="gb-wrap">' +
+        '<div class="gb-form">' +
+          '<div class="gb-form-title"><i class="fas fa-pen"></i> 写下留言</div>' +
+          '<div class="gb-row"><input id="gb-name" type="text" maxlength="20" placeholder="你的名字"></div>' +
+          '<div class="gb-row"><textarea id="gb-text" rows="4" maxlength="500" placeholder="想说的话..."></textarea></div>' +
+          '<div class="gb-row gb-submit-row"><span class="gb-tip">留言仅保存在当前浏览器</span>' +
+          '<button type="button" id="gb-submit"><i class="fas fa-paper-plane"></i> 发表</button></div>' +
+        '</div>' +
+        '<div class="gb-list-head"><i class="fas fa-comments"></i> 留言墙 <span id="gb-count">0</span></div>' +
+        '<div id="gb-list"></div>' +
+      '</div>';
+
+    document.getElementById('gb-submit').addEventListener('click', function () {
+      var nameEl = document.getElementById('gb-name');
+      var textEl = document.getElementById('gb-text');
+      var name = nameEl.value.trim() || '匿名';
+      var text = textEl.value.trim();
+      if (!text) { textEl.focus(); return; }
+      store.list.push({ name: name, text: text, ts: Date.now() });
+      save();
+      textEl.value = '';
+      draw();
+    });
+
+    draw();
+  }
+
   function init() {
     arrangeNav();
     renderProfileStats();
     renderCalendar();
+    renderGuestbook();
   }
 
   document.addEventListener('DOMContentLoaded', init);

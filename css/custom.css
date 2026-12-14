@@ -133,7 +133,7 @@ html {
   margin-bottom: 0;
 }
 
-#recent-posts .recent-post-item:has(a.article-title[title="文章"]) {
+#recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) {
   flex: 0 0 100%;
   order: -1;
 }
@@ -185,11 +185,11 @@ html {
   border-radius: 6px;
 }
 
-#recent-posts .recent-post-item:has(a.article-title[title="文章"]) .post_cover {
+#recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) .post_cover {
   flex: 0 0 45%;
 }
 
-#recent-posts .recent-post-item:has(a.article-title[title="文章"]) .post_cover img {
+#recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) .post_cover img {
   object-fit: cover;
 }
 
@@ -224,3 +224,146 @@ html {
     flex-direction: column;
   }
 }
+
+/* ============ Guestbook ============ */
+#guestbook .gb-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+#guestbook .gb-form {
+  background: var(--card-bg, rgba(255, 255, 255, 0.85));
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 26px;
+}
+
+[data-theme="dark"] #guestbook .gb-form {
+  background: rgba(20, 20, 20, 0.6);
+}
+
+#guestbook .gb-form-title {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--font-color, #333);
+}
+
+[data-theme="dark"] #guestbook .gb-form-title { color: #eee; }
+
+#guestbook .gb-form-title i { color: var(--theme-color, #49b1f5); margin-right: 6px; }
+#guestbook .gb-row { margin-bottom: 12px; }
+
+#guestbook .gb-row input,
+#guestbook .gb-row textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--line-color, #d0d0d0);
+  border-radius: 8px;
+  background: var(--input-bg, rgba(255, 255, 255, 0.7));
+  color: var(--font-color, #333);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+}
+
+#guestbook .gb-row textarea { resize: vertical; min-height: 96px; }
+#guestbook .gb-row input:focus,
+#guestbook .gb-row textarea:focus { border-color: var(--theme-color, #49b1f5); }
+
+[data-theme="dark"] #gb-name,
+[data-theme="dark"] #gb-text {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eee;
+}
+
+.gb-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gb-tip { font-size: 12px; color: var(--second-text-color, #999); }
+
+#gb-submit {
+  border: none;
+  background: var(--theme-color, #49b1f5);
+  color: #fff;
+  padding: 8px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity .2s;
+}
+
+#gb-submit:hover { opacity: .85; }
+
+.gb-list-head {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--theme-color, #49b1f5);
+  display: inline-block;
+}
+
+.gb-list-head #gb-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 10px;
+  background: var(--theme-color, #49b1f5);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+.gb-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--second-text-color, #999);
+}
+
+.gb-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line-color, rgba(0, 0, 0, 0.1));
+}
+
+.gb-avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--theme-color, #49b1f5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.gb-body { flex: 1; min-width: 0; }
+.gb-meta { margin-bottom: 4px; }
+
+.gb-name { font-weight: 600; color: var(--font-color, #333); margin-right: 10px; }
+[data-theme="dark"] .gb-name { color: #eee; }
+.gb-time { font-size: 12px; color: var(--second-text-color, #999); }
+.gb-text { line-height: 1.7; word-break: break-word; color: var(--font-color, #333); }
+[data-theme="dark"] .gb-text { color: #ddd; }
+
+.gb-del {
+  border: none;
+  background: transparent;
+  color: var(--second-text-color, #999);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  align-self: flex-start;
+}
+.gb-del:hover { color: #e74c3c; }
