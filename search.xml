@@ -3,43 +3,80 @@
   <entry>
     <title>个人目标</title>
     <url>/2026/12/13/2026-12-13%20%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/</url>
-    <content><![CDATA[]]></content>
+    <content><![CDATA[计划
+英语流利说通过level 3
+创建个人博客或者作品集
+开始2027年计划的准备工作
+
+2027具体计划
+第一季度-编程基础
+
+Python -&gt; Git -&gt; API -&gt; Linux基础
+
+目标: 从零基础成长为独立编写程序的人
+
+第二季度-大模型应用
+
+LLM -&gt; Ollama -&gt; Prompt -&gt; Embedding -&gt; RAG -&gt; Agent
+
+目标: 能够运行本地大模型，开发AI助手
+
+第三季度-工程化与智能硬件
+
+FastAPI -&gt; SQL -&gt; Docker -&gt; Linux -&gt; OpenCV -&gt; Edge AI
+
+目标: 将AI应用部署起来，与真实硬件结合
+
+第四季度-综合项目
+
+LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
+
+目标: 完成可展示，可执行的AI应用和智能硬件作品
+
+
+]]></content>
       <categories>
-        <category>随笔</category>
+        <category>2026年</category>
       </categories>
       <tags>
         <tag>记录</tag>
       </tags>
   </entry>
   <entry>
-    <title>Hello World</title>
-    <url>/2026/12/13/hello-world/</url>
-    <content><![CDATA[Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
-
-More info: Writing
-Run server$ hexo server
-
-More info: Server
-Generate static files$ hexo generate
-
-More info: Generating
-Deploy to remote sites$ hexo deploy
-
-More info: Deployment
-]]></content>
-      <categories>
-        <category>随笔</category>
-      </categories>
-      <tags>
-        <tag>Hexo</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>文章1</title>
     <url>/2026/12/13/%E6%96%87%E7%AB%A01/</url>
-    <content><![CDATA[test
+    <content><![CDATA[未来要培养什么样的能力
+目标暂时定义为：
+AI + Hardware Engineer
+AI 大模型应用与智能硬件开发工程师
 
+Python、API、数据库、软件工程
+AI 能力
+LLM、RAG、Agent、模型微调
+硬件能力
+PCB、嵌入式、芯片、传感器
+创作能力
+AI 图片、短视频、内容制作
+最终目标： 能够独立完成 AI 应用开发，并将 AI 能力整合到真实硬件产品中。
+例如，未来可以开发：
+
+能够读取 Datasheet、分析电路的 AI 硬件助手。
+能够识别 PCB 缺陷的 AI 检测设备。
+能够通过自然语言控制的智能硬件。
+集成语音识别和大模型的桌面 AI 设备。
+能够读取传感器数据并进行智能分析的边缘 AI 产品。这些项目能够同时体现你的硬件经验和 AI 开发能力。
+
+三个作品
+项目一：AI 硬件知识助手
+
+Python + LLM + RAG + Agent
+能够读取芯片 Datasheet、回答电路设计问题、查找器件参数，并给出资料来源。
+-项目二：边缘 AI 智能设备
+PCB + 嵌入式系统 + AI 模型
+例如摄像头识别物体，或者识别 PCB 表面缺陷。
+-项目三：AI 短视频制作系统
+LLM + Agent + 图像生成 + 视频生成
+从故事创作、分镜、图片到视频，逐步建立自己的 AI 内容生产流程。
 ]]></content>
   </entry>
   <entry>

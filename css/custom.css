@@ -138,6 +138,10 @@ html {
   order: -1;
 }
 
+#recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) > .recent-post-info > .content {
+  display: none;
+}
+
 #recent-posts .recent-post-item:has(a.article-title[title="文章1"]),
 #recent-posts .recent-post-item:has(a.article-title[title="文章2"]),
 #recent-posts .recent-post-item:has(a.article-title[title="文章3"]) {

@@ -9,11 +9,23 @@
     }
   }
 
+  var GB_KEY = 'soritor_guestbook';
+  function getMessageCount() {
+    try {
+      var raw = localStorage.getItem(GB_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.list)) return parsed.list.length;
+      }
+    } catch (e) {}
+    return 0;
+  }
+
   function renderProfileStats() {
     var links = [
       { text: '文章', href: '/archives/', count: true, key: 0 },
       { text: '分类', href: '/categories/', count: true, key: 2 },
-      { text: '留言', href: '/message/', count: false }
+      { text: '留言', href: '/message/', msgCount: true }
     ];
     document.querySelectorAll('.site-data').forEach(function (data) {
       var old = data.querySelectorAll('a');
@@ -23,7 +35,7 @@
         nums.push(n ? n.textContent.trim() : '');
       });
       data.innerHTML = links.map(function (item) {
-        var num = item.count ? (nums[item.key] || '0') : '<i class="fas fa-heart"></i>';
+        var num = item.msgCount ? getMessageCount() : (item.count ? (nums[item.key] || '0') : '');
         return '<a href="' + item.href + '"><div class="headline">' + item.text + '</div><div class="length-num">' + num + '</div></a>';
       }).join('');
     });
@@ -102,6 +114,8 @@
     }
 
     function draw() {
+      var profileMsgNum = document.querySelector('.site-data a[href="/message/"] .length-num');
+      if (profileMsgNum) profileMsgNum.textContent = getMessageCount();
       var items = store.list.slice().sort(function (a, b) { return b.ts - a.ts; });
       var count = document.getElementById('gb-count');
       if (count) count.textContent = items.length;
