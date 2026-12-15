@@ -13,6 +13,23 @@
   }
 }
 
+/* ============ 字体系统 ============ */
+:root {
+  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-en: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+  --font-ui: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --card-h: 280px;   /* 首页所有卡片统一高度（置顶 + 三列） */
+}
+
+body,
+#nav,
+#aside-content,
+#article-container,
+.post-content {
+  font-family: var(--font-ui);
+  font-weight: 400;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -133,12 +150,12 @@ html {
 #recent-posts .recent-post-item {
   margin-bottom: 0;
   flex: 0 0 calc(33.333% - 11px);
-  height: 280px;
+  height: var(--card-h);
   flex-direction: column;
   align-items: stretch;
 }
 
-/* 置顶文章：整行，左图右文 */
+/* 置顶文章：整行，左图右文；保持原来的自然高度，作为其它卡片的参照 */
 #recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) {
   flex: 0 0 100%;
   height: auto;
@@ -170,13 +187,13 @@ html {
   text-align: center;
 }
 
-/* 带内嵌封面图的卡片：文字靠上，图片撑满剩余空间 */
+/* 带内嵌封面图的卡片：文字靠上，图片统一 16:9 显示框，四周留白一致 */
 #recent-posts .recent-post-item > .recent-post-info:has(.content img.article1-cover) {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   width: 100%;
-  padding: 26px 20px 0;
+  padding: 26px 20px 20px;
   text-align: center;
 }
 
@@ -184,16 +201,17 @@ html {
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   width: 100%;
   margin-top: 8px;
 }
 
 #recent-posts .recent-post-item .content img.article1-cover {
-  flex: 1;
+  flex: 0 0 auto;
   width: 100%;
-  min-height: 0;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 #recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) .post_cover {
@@ -224,7 +242,7 @@ html {
 
   #recent-posts .recent-post-item:not(:has(a.article-title[title="个人目标"])) {
     flex: 0 0 100%;
-    height: 220px;
+    height: var(--card-h);
   }
 
   .calendar-card .cal-main {
@@ -475,3 +493,206 @@ html {
 [data-theme="dark"] .cap-panel .c-green { background: rgba(47, 181, 106, 0.16); }
 [data-theme="dark"] .cap-panel .c-purple { background: rgba(155, 108, 240, 0.16); }
 [data-theme="dark"] .cap-panel .c-orange { background: rgba(232, 133, 58, 0.16); }
+
+/* ============ 文字排版规范（字号 / 字重） ============
+   模块标题 22 | 卡片标题 16 | 卡片描述 13
+   文章标题 26 | 文章正文 16 | 辅助信息 12
+   整体中等字重：正文 400，标题最高 600，不使用 700+ */
+
+/* 文章标题 26px */
+#post-info .post-title,
+.post-title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 模块标题 22px：文章内小节标题 + 能力卡主标题 */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+.cap-panel h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 文章正文 16px */
+#article-container p,
+#article-container li,
+#article-container blockquote,
+.post-content {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* 卡片标题 16px：首页竖版卡片 + 四色能力格标题 */
+#recent-posts .recent-post-item > .recent-post-info > .article-title,
+.cap-panel .cap-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 置顶卡片标题按模块级处理，比小卡片略大 */
+#recent-posts .recent-post-item:has(a.article-title[title="个人目标"]) > .recent-post-info > .article-title {
+  font-size: 22px;
+}
+
+/* 卡片描述 13px */
+#recent-posts .recent-post-info .content,
+.cap-panel .cap-desc {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* 辅助信息 12px */
+.article-meta,
+.article-meta-wrap,
+.post-meta-date,
+.cap-panel .cap-sub,
+.calendar-card .cal-week,
+.calendar-card .cal-month,
+.calendar-card .cal-lunar,
+.calendar-card .cal-foot,
+.calendar-card .cal-grid,
+.gb-tip,
+.gb-time,
+.gb-submit-row,
+#footer .footer-custom,
+#footer .framework-info {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 英文与数字用 Inter */
+.site-data .length-num,
+.calendar-card .cal-day,
+.gb-avatar,
+#gb-count,
+.post-meta-date time,
+.article-meta,
+.article-meta-wrap {
+  font-family: var(--font-en);
+}
+
+/* 压平字重：不使用 700 / 650，统一到 600 封顶 */
+.cap-panel h3,
+.cap-panel .cap-name,
+.cap-panel .cap-footer strong,
+.gb-form-title,
+.gb-list-head,
+.gb-name,
+.calendar-card .cal-day,
+#article-container strong,
+#article-container b {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  #post-info .post-title,
+  .post-title { font-size: 24px; }
+
+  #article-container h1,
+  #article-container h2,
+  #article-container h3,
+  .cap-panel h3 { font-size: 20px; }
+}
+
+/* 微信二维码弹窗 */
+#wechat-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#wechat-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wechat-modal-card {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  padding: 26px 26px 18px;
+  max-width: 90vw;
+  max-height: 90vh;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  transform: translateY(10px);
+  transition: transform 0.2s ease;
+}
+
+#wechat-modal.show .wechat-modal-card {
+  transform: translateY(0);
+}
+
+.wechat-modal-card img {
+  display: block;
+  width: 360px;
+  max-width: 80vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.wechat-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #999;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wechat-modal-close:hover {
+  color: #333;
+}
+
+.wechat-modal-caption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ============ 文章内「图片卡片」（教程截图） ============
+   浅色圆角卡片承载单张截图；图片铺满卡片宽度、左对齐，不居中 */
+.img-card {
+  margin: 1.4em 0;
+  padding: 16px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 12px;
+  background: #f7f8fa;
+  text-align: left;
+  line-height: 0;
+}
+
+.img-card img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .img-card {
+  background: rgba(255, 255, 255, 0.04);
+}

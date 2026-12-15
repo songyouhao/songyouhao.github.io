@@ -9,8 +9,112 @@
     }
   }
 
+  /* 以置顶卡片（个人目标）的自然高度为参照，同步三列小卡片高度 */
+  function findTopCard() {
+    var cards = document.querySelectorAll('#recent-posts .recent-post-item');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('a.article-title[title="个人目标"]')) return cards[i];
+    }
+    return null;
+  }
+
+  function measureCard() {
+    var top = findTopCard();
+    if (!top) return;
+    var h = Math.round(top.getBoundingClientRect().height);
+    if (h > 40) document.documentElement.style.setProperty('--card-h', h + 'px');
+  }
+
+  function syncCardHeight() {
+    measureCard();
+    var top = findTopCard();
+    if (!top) return;
+    top.querySelectorAll('img').forEach(function (img) {
+      if (!img.complete) img.addEventListener('load', measureCard, { once: true });
+    });
+  }
+
+  /* 分页页（/page/2/ 等）补回首页的置顶卡片，保证每页版式与卡片尺寸一致 */
+  var STICKY_KEY = 'soritor_sticky_card';
+  var STICKY_TITLE = '个人目标';
+
+  function injectSticky(html) {
+    var box = document.querySelector('#recent-posts .recent-post-items');
+    if (!box) return;
+    var tpl = document.createElement('template');
+    tpl.innerHTML = html;
+    var node = tpl.content.firstElementChild;
+    if (!node) return;
+    box.insertBefore(document.importNode(node, true), box.firstChild);
+    try { sessionStorage.setItem(STICKY_KEY, html); } catch (e) {}
+    syncCardHeight();
+  }
+
+  function ensureStickyCard() {
+    var box = document.querySelector('#recent-posts .recent-post-items');
+    if (!box) return;
+    var path = location.pathname.replace(/index\.html$/, '');
+    if (!/^\/(page\/\d+\/)?$/.test(path)) return;
+    if (box.querySelector('a.article-title[title="' + STICKY_TITLE + '"]')) {
+      syncCardHeight();
+      return;
+    }
+    var cached = null;
+    try { cached = sessionStorage.getItem(STICKY_KEY); } catch (e) {}
+    if (cached) { injectSticky(cached); return; }
+    fetch('/').then(function (r) { return r.text(); }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/html');
+      var cards = doc.querySelectorAll('#recent-posts .recent-post-items > .recent-post-item');
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].querySelector('a.article-title[title="' + STICKY_TITLE + '"]')) {
+          injectSticky(cards[i].outerHTML);
+          return;
+        }
+      }
+    }).catch(function () {});
+  }
+
+  /* ===== 实时留言（Twikoo）配置 =====
+   * 开通云端后端后，把拿到的 envId / 地址填进 TWIKOO_ENV，即可启用「所有人共享」的实时留言。
+   * 腾讯云 CloudBase：填环境 ID，形如 'soritor-1a2b3c'；若是广州环境，再把 TWIKOO_REGION 设为 'ap-guangzhou'
+   * Netlify / Vercel ：填完整地址，形如 'https://xxx.netlify.app'；TWIKOO_REGION 留空
+   * 留空 '' 时继续使用本地留言板（仅当前浏览器可见，仅作演示）
+   */
+  var TWIKOO_ENV = '';
+  var TWIKOO_REGION = '';
+  var TWIKOO_JS = 'https://registry.npmmirror.com/twikoo/2.0.19/files/dist/twikoo.all.min.js';
+  var twikooLoading = false;
+
+  function loadTwikoo(cb) {
+    if (window.twikoo) { cb(); return; }
+    if (twikooLoading) return;
+    twikooLoading = true;
+    var s = document.createElement('script');
+    s.src = TWIKOO_JS;
+    s.onload = function () { cb(); };
+    s.onerror = function () { twikooLoading = false; };
+    document.head.appendChild(s);
+  }
+
+  function refreshTwikooCount() {
+    if (!TWIKOO_ENV || !window.twikoo || typeof window.twikoo.getCommentsCount !== 'function') return;
+    var url = location.origin + '/message/';
+    window.twikoo.getCommentsCount({
+      envId: TWIKOO_ENV,
+      urls: [url],
+      region: TWIKOO_REGION || undefined
+    }).then(function (res) {
+      var n = 0;
+      if (res && res.length) n = Number(res[0].count) || 0;
+      document.querySelectorAll('.site-data a[href="/message/"] .length-num').forEach(function (el) {
+        el.textContent = n;
+      });
+    }).catch(function () {});
+  }
+
   var GB_KEY = 'soritor_guestbook';
   function getMessageCount() {
+    if (TWIKOO_ENV) return 0; // 云端模式：占位，随后由 refreshTwikooCount() 异步填入真实数量
     try {
       var raw = localStorage.getItem(GB_KEY);
       if (raw) {
@@ -88,6 +192,21 @@
   function renderGuestbook() {
     var box = document.getElementById('guestbook');
     if (!box) return;
+
+    // 已配置 Twikoo 后端 → 启用云端实时留言（自带昵称/邮箱/网址/内容表单，邮箱不公开）
+    if (TWIKOO_ENV) {
+      box.innerHTML = '<div id="twikoo" style="max-width:760px;margin:0 auto;"></div>';
+      loadTwikoo(function () {
+        window.twikoo.init({
+          envId: TWIKOO_ENV,
+          el: '#twikoo',
+          region: TWIKOO_REGION || undefined
+        });
+        refreshTwikooCount();
+      });
+      return;
+    }
+
     var KEY = 'soritor_guestbook';
     var store = { list: [] };
     try {
@@ -175,8 +294,45 @@
     draw();
   }
 
+  function initWechatModal() {
+    var links = document.querySelectorAll('a.social-icon[href="/images/wechat.jpg"]');
+    if (!links.length) return;
+    var overlay = document.getElementById('wechat-modal');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'wechat-modal';
+      overlay.className = 'wechat-modal-overlay';
+      overlay.innerHTML = '<div class="wechat-modal-card">' +
+        '<button class="wechat-modal-close" type="button" aria-label="close">&times;</button>' +
+        '<img src="/images/wechat.jpg" alt="wechat qrcode">' +
+        '<div class="wechat-modal-caption">微信 · 扫码添加好友</div>' +
+        '</div>';
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay || (e.target.className || '').indexOf('wechat-modal-close') > -1) {
+          overlay.classList.remove('show');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') overlay.classList.remove('show');
+      });
+    }
+    Array.prototype.forEach.call(links, function (link) {
+      if (link.getAttribute('data-wx-bound')) return;
+      link.setAttribute('data-wx-bound', '1');
+      link.removeAttribute('target');
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        overlay.classList.add('show');
+      });
+    });
+  }
+
   function init() {
+    initWechatModal();
     arrangeNav();
+    syncCardHeight();
+    ensureStickyCard();
     renderProfileStats();
     renderCalendar();
     renderGuestbook();
@@ -184,4 +340,10 @@
 
   document.addEventListener('DOMContentLoaded', init);
   document.addEventListener('pjax:complete', init);
+  window.addEventListener('load', measureCard);
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measureCard, 120);
+  });
 })();

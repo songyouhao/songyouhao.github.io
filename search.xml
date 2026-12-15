@@ -1,8 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>AI 硬件知识助手</title>
+    <url>/2026/12/14/AI%20%E7%A1%AC%E4%BB%B6%E7%9F%A5%E8%AF%86%E5%8A%A9%E6%89%8B/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>English学习方法</title>
+    <url>/2026/12/14/English%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>AI视频制作</title>
+    <url>/2026/12/14/AI%E8%A7%86%E9%A2%91%E5%88%B6%E4%BD%9C/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>Python学习笔记</title>
+    <url>/2026/12/13/Python%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>LLM and Agent</title>
+    <url>/2026/12/13/LLM%20and%20Agent/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>RAG</title>
+    <url>/2026/12/14/RAG/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>个人目标</title>
+    <url>/2026/12/13/%E4%B8%AA%E4%BA%BA%E7%9B%AE%E6%A0%87/</url>
+    <content><![CDATA[计划
+英语流利说通过level 3
+创建个人博客或者作品集
+开始2027年计划的准备工作
+
+2027具体计划
+第一季度-编程基础
+
+Python -&gt; Git -&gt; API -&gt; Linux基础
+
+目标: 从零基础成长为独立编写程序的人
+
+第二季度-大模型应用
+
+LLM -&gt; Ollama -&gt; Prompt -&gt; Embedding -&gt; RAG -&gt; Agent
+
+目标: 能够运行本地大模型，开发AI助手
+
+第三季度-工程化与智能硬件
+
+FastAPI -&gt; SQL -&gt; Docker -&gt; Linux -&gt; OpenCV -&gt; Edge AI
+
+目标: 将AI应用部署起来，与真实硬件结合
+
+第四季度-综合项目
+
+LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
+
+目标: 完成可展示，可执行的AI应用和智能硬件作品
+
+
+]]></content>
+      <categories>
+        <category>2026年</category>
+      </categories>
+      <tags>
+        <tag>记录</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>如何跳过GPT手机验证</title>
+    <url>/2026/12/15/%E5%A6%82%E4%BD%95%E8%B7%B3%E8%BF%87gpt%E6%89%8B%E6%9C%BA%E9%AA%8C%E8%AF%81/</url>
+    <content><![CDATA[如何跳过gpt手机验证？1. 打开 GitHub
+
+
+
+
+2. 搜索 codex auth helper，选择如图的作者
+
+
+
+
+3. 点击并打开
+
+
+
+
+4. 选择一个文件下载，推荐 zip
+
+
+
+
+5. 解压
+将下载好的压缩包解压到本地目录。
+6. 在浏览器打开开发者选项，搜索：edge:&#x2F;&#x2F;extensions&#x2F;
+7. 加载解压缩的扩展，选择 extension 即可
+路径：codex-auth-helper-1.0.0\codex-auth-helper-1.0.0\extension
+
+
+
+
+8. 完成后
+
+
+
+
+9. 打开网页端 GPT，然后选择扩展的助手导出信息 auth.json
+
+
+
+
+
+
+
+
+
+
+18. 把信息 auth.json 放入 C:\Users\Soritor.codex 文件夹下
+在文件夹的空白位置复制粘贴即可。然后打开 ChatGPT 即可实现跳过验证。
+
+
+
+]]></content>
+  </entry>
+  <entry>
     <title>未来要培养什么样的能力</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A01/</url>
+    <url>/2026/12/13/%E6%9C%AA%E6%9D%A5%E8%A6%81%E5%9F%B9%E5%85%BB%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E8%83%BD%E5%8A%9B/</url>
     <content><![CDATA[未来要培养什么样的能力
 目标暂时定义为：
 
@@ -59,100 +192,21 @@ LLM + Agent + 图像生成 + 视频生成
 ]]></content>
   </entry>
   <entry>
-    <title>个人目标</title>
-    <url>/2026/12/13/%E4%B8%AA%E4%BA%BA%E7%9B%AE%E6%A0%87/</url>
-    <content><![CDATA[计划
-英语流利说通过level 3
-创建个人博客或者作品集
-开始2027年计划的准备工作
-
-2027具体计划
-第一季度-编程基础
-
-Python -&gt; Git -&gt; API -&gt; Linux基础
-
-目标: 从零基础成长为独立编写程序的人
-
-第二季度-大模型应用
-
-LLM -&gt; Ollama -&gt; Prompt -&gt; Embedding -&gt; RAG -&gt; Agent
-
-目标: 能够运行本地大模型，开发AI助手
-
-第三季度-工程化与智能硬件
-
-FastAPI -&gt; SQL -&gt; Docker -&gt; Linux -&gt; OpenCV -&gt; Edge AI
-
-目标: 将AI应用部署起来，与真实硬件结合
-
-第四季度-综合项目
-
-LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
-
-目标: 完成可展示，可执行的AI应用和智能硬件作品
-
-
-]]></content>
-      <categories>
-        <category>2026年</category>
-      </categories>
-      <tags>
-        <tag>记录</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>文章2</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A02/</url>
+    <title>硬件工程师PCB部分</title>
+    <url>/2026/12/14/%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88PCB%E9%83%A8%E5%88%86/</url>
     <content><![CDATA[test
 ]]></content>
   </entry>
   <entry>
-    <title>文章3</title>
-    <url>/2026/12/13/%E6%96%87%E7%AB%A03/</url>
+    <title>边缘 AI 智能设备</title>
+    <url>/2026/12/14/%E8%BE%B9%E7%BC%98%20AI%20%E6%99%BA%E8%83%BD%E8%AE%BE%E5%A4%87/</url>
     <content><![CDATA[test
 ]]></content>
   </entry>
   <entry>
-    <title>未来要培养什么样的能力</title>
-    <url>/2026/12/13/%E6%9C%AA%E6%9D%A5%E5%9F%B9%E5%85%BB%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E8%83%BD%E5%8A%9B/</url>
-    <content><![CDATA[未来要培养什么样的能力
-目标暂时定义为：
-
-AI + Hardware Engineer
-
-AI 大模型应用与智能硬件开发工程师
-Python、API、数据库、软件工程
-AI 能力
-LLM、RAG、Agent、模型微调
-硬件能力
-PCB、嵌入式、芯片、传感器
-创作能力
-AI 图片、短视频、内容制作
-最终目标： 能够独立完成 AI 应用开发，并将 AI 能力整合到真实硬件产品中。
-
-
-例如，未来可以开发：
-
-能够读取 Datasheet、分析电路的 AI 硬件助手。
-能够识别 PCB 缺陷的 AI 检测设备。
-能够通过自然语言控制的智能硬件。
-集成语音识别和大模型的桌面 AI 设备。
-能够读取传感器数据并进行智能分析的边缘 AI 产品。这些项目能够同时体现你的硬件经验和 AI 开发能力。
-
-三个作品
-项目一：AI 硬件知识助手
-Python + LLM + RAG + Agent
-能够读取芯片 Datasheet、回答电路设计问题、查找器件参数，并给出资料来源。
-
-项目二：边缘 AI 智能设备
-PCB + 嵌入式系统 + AI 模型
-例如摄像头识别物体，或者识别 PCB 表面缺陷。
-
-项目三：AI 短视频制作系统
-LLM + Agent + 图像生成 + 视频生成
-从故事创作、分镜、图片到视频，逐步建立自己的 AI 内容生产流程。
-
-
+    <title>硬件工程师设计部分</title>
+    <url>/2026/12/14/%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88%E8%AE%BE%E8%AE%A1%E9%83%A8%E5%88%86/</url>
+    <content><![CDATA[test
 ]]></content>
   </entry>
 </search>
