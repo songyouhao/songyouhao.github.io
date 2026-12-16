@@ -696,3 +696,36 @@ html {
 [data-theme="dark"] .img-card {
   background: rgba(255, 255, 255, 0.04);
 }
+
+/* ============ 文章内「正确 / 错误」小标签 ============ */
+.bp-ok,
+.bp-bad {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 2px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.bp-ok {
+  color: #1a8a4a;
+  background: #e8f6ee;
+}
+
+.bp-bad {
+  color: #d23b3b;
+  background: #fdecec;
+}
+
+[data-theme="dark"] .bp-ok {
+  color: #66d6a0;
+  background: rgba(47, 181, 106, 0.16);
+}
+
+[data-theme="dark"] .bp-bad {
+  color: #ff8a8a;
+  background: rgba(210, 59, 59, 0.16);
+}

@@ -7,26 +7,26 @@
 ]]></content>
   </entry>
   <entry>
-    <title>English学习方法</title>
-    <url>/2026/12/14/English%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95/</url>
-    <content><![CDATA[test
-]]></content>
-  </entry>
-  <entry>
     <title>AI视频制作</title>
     <url>/2026/12/14/AI%E8%A7%86%E9%A2%91%E5%88%B6%E4%BD%9C/</url>
     <content><![CDATA[test
 ]]></content>
   </entry>
   <entry>
-    <title>Python学习笔记</title>
-    <url>/2026/12/13/Python%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</url>
+    <title>English学习方法</title>
+    <url>/2026/12/14/English%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95/</url>
     <content><![CDATA[test
 ]]></content>
   </entry>
   <entry>
     <title>LLM and Agent</title>
     <url>/2026/12/13/LLM%20and%20Agent/</url>
+    <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>Python学习笔记</title>
+    <url>/2026/12/13/Python%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</url>
     <content><![CDATA[test
 ]]></content>
   </entry>
@@ -77,61 +77,6 @@ LoRA -&gt; ONNX -&gt; TensorRT&#x2F;RKNN -&gt; 项目优化
       <tags>
         <tag>记录</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>如何跳过GPT手机验证</title>
-    <url>/2026/12/15/%E5%A6%82%E4%BD%95%E8%B7%B3%E8%BF%87gpt%E6%89%8B%E6%9C%BA%E9%AA%8C%E8%AF%81/</url>
-    <content><![CDATA[如何跳过GPT手机验证？1. 打开 GitHub
-
-
-
-
-2. 搜索 codex auth helper，选择如图的作者
-
-
-
-
-3. 点击并打开
-
-
-
-
-4. 选择一个文件下载，推荐 zip
-
-
-
-
-5. 解压
-将下载好的压缩包解压到本地目录。
-6. 在浏览器打开开发者选项，搜索：edge:&#x2F;&#x2F;extensions&#x2F;
-7. 加载解压缩的扩展，选择 extension 即可
-路径：codex-auth-helper-1.0.0\codex-auth-helper-1.0.0\extension
-
-
-
-
-8. 完成后
-
-
-
-
-9. 打开网页端 GPT，然后选择扩展的助手导出信息 auth.json
-
-
-
-
-
-
-
-
-
-
-18. 把信息 auth.json 放入 C:\Users\Soritor.codex 文件夹下
-在文件夹的空白位置复制粘贴即可。然后打开 ChatGPT 即可实现跳过验证。
-
-
-
-]]></content>
   </entry>
   <entry>
     <title>未来要培养什么样的能力</title>
@@ -195,6 +140,61 @@ LLM + Agent + 图像生成 + 视频生成
     <title>硬件工程师PCB部分</title>
     <url>/2026/12/14/%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88PCB%E9%83%A8%E5%88%86/</url>
     <content><![CDATA[test
+]]></content>
+  </entry>
+  <entry>
+    <title>如何跳过GPT手机验证</title>
+    <url>/2026/12/15/%E5%A6%82%E4%BD%95%E8%B7%B3%E8%BF%87gpt%E6%89%8B%E6%9C%BA%E9%AA%8C%E8%AF%81/</url>
+    <content><![CDATA[如何跳过GPT手机验证？1. 打开 GitHub
+
+
+
+
+2. 搜索 codex auth helper，选择如图的作者
+
+
+
+
+3. 点击并打开
+
+
+
+
+4. 选择一个文件下载，推荐 zip
+
+
+
+
+5. 解压
+将下载好的压缩包解压到本地目录。
+6. 在浏览器打开开发者选项，搜索：edge:&#x2F;&#x2F;extensions&#x2F;
+7. 加载解压缩的扩展，选择 extension 即可
+路径：codex-auth-helper-1.0.0\codex-auth-helper-1.0.0\extension
+
+
+
+
+8. 完成后
+
+
+
+
+9. 打开网页端 GPT，然后选择扩展的助手导出信息 auth.json
+
+
+
+
+
+
+
+
+
+
+18. 把信息 auth.json 放入 C:\Users\Soritor.codex 文件夹下
+在文件夹的空白位置复制粘贴即可。然后打开 ChatGPT 即可实现跳过验证。
+
+
+
 ]]></content>
   </entry>
   <entry>
